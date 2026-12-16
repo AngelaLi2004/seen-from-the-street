@@ -219,8 +219,10 @@ def fig_coverage(pts):
     counts = yr.value_counts().sort_index()
     ax.bar(counts.index, counts.values, color=["#1f6f4a" if y >= 2024 else "#c98bb0" for y in counts.index])
     share = (yr >= 2024).mean()
-    ax.set_title("How old is the street we are measuring?", loc="left", fontsize=12, fontweight="bold")
-    ax.text(0, 1.02, f"capture year of the panorama at each sampling point · {share:.0%} from 2024–2026; "
+    ax.set_title("How old is the street we are measuring?", loc="left", fontsize=12, fontweight="bold", pad=24)
+    ax.xaxis.set_major_locator(plt.MultipleLocator(2))
+    ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{int(v)}"))
+    ax.text(0, 1.03, f"capture year of the panorama at each sampling point · {share:.0%} from 2024–2026; "
             f"oldest {yr.min()}", transform=ax.transAxes, fontsize=9, color=MUTED, va="bottom")
     for s in ["top", "right"]:
         ax.spines[s].set_visible(False)
