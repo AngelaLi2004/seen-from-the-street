@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the thesis."
+title: "Seen from the Street: A Neighborhood-Scale ESG Assessment of Chicago's Chinatown and Pilsen Using Street View Imagery"
+authors:
+  - family-names: Li
+    given-names: "Meixian (Angela)"
+    affiliation: "University of Illinois Urbana-Champaign"
+type: software
+license: MIT
+repository-code: "https://github.com/AngelaLi2004/seen-from-the-street"
+date-released: 2026-12-16
+keywords: [ESG, street view imagery, semantic segmentation, Mask2Former, data equity, Chicago, GIS]
+preferred-citation:
+  type: thesis
+  title: "A Neighborhood-Scale ESG Assessment of Urban Environments Using Street View Imagery: A Case Study of Chicago Chinatown and Pilsen"
+  authors:
+    - family-names: Li
+      given-names: "Meixian (Angela)"
+  institution:
+    name: "University of Illinois Urbana-Champaign, Department of Geography & Geographic Information Science"
+  thesis-type: "Undergraduate thesis"
+  year: 2026

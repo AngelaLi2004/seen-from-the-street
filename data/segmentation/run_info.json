@@ -1,0 +1,10 @@
+{
+  "checkpoint": "facebook/mask2former-swin-large-cityscapes-semantic",
+  "infer_short_side": 1024,
+  "fp16": true,
+  "device": "cuda",
+  "post_processing": "mask logits bilinear-upsampled to original size, sigmoid, weighted by per-query class softmax (Mask2Former semantic inference), argmax",
+  "label_encoding": "uint8 PNG, Cityscapes trainId 0-18",
+  "confidence_encoding": "uint8 PNG, value/255",
+  "torch": "2.11.0+cu130"
+}

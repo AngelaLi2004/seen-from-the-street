@@ -1,0 +1,6 @@
+# steps 3–4 (scores, statistics, figures, web map). Collection and segmentation have their own
+# requirements in pipeline/01_collect and pipeline/02_segment.
+numpy>=1.24
+pandas>=2.0
+geopandas>=1.0
+matplotlib>=3.7

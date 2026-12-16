@@ -1,0 +1,9 @@
+osmnx>=2.0
+geopandas>=1.0
+pyogrio
+shapely>=2.0
+networkx>=3.0
+pandas>=2.0
+requests>=2.31
+matplotlib>=3.7
+contextily>=1.5   # 可选，只用于地图底图

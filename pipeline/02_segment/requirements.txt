@@ -1,0 +1,7 @@
+# torch 请按服务器 CUDA 版本装，见 README
+torch
+torchvision
+transformers>=4.40
+pillow
+numpy
+pandas

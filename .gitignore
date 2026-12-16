@@ -1,0 +1,12 @@
+outputs/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+.ipynb_checkpoints/
+# never commit imagery, model weights, or keys
+pipeline/01_collect/output/
+m2f_out/
+*.jpg
+*.pth
+.env

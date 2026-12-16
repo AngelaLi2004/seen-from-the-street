@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seen from the Street · ESG of Chicago's Chinatown & Pilsen</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  :root { --ink:#1f2430; --muted:#6b7280; --paper:#fbfaf7; --line:#e7e2d8;
+          --ct:#c2410c; --pl:#0f766e; --good:#1f6f4a; --bad:#6d2e5b; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; font-family: -apple-system, "Segoe UI", Inter, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--paper); }
+  #app { display:flex; height:100%; }
+  aside { width: 380px; min-width: 320px; overflow-y:auto; padding: 22px 22px 40px; border-right:1px solid var(--line); background:var(--paper); }
+  #map { flex:1; }
+  h1 { font-size: 22px; letter-spacing: .04em; margin: 0 0 4px; }
+  .sub { color: var(--muted); font-size: 13px; line-height: 1.45; margin: 0 0 16px; }
+  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 22px 0 8px; }
+  .seg { display:flex; gap:6px; flex-wrap:wrap; }
+  .seg button { border:1px solid var(--line); background:white; padding:7px 11px; border-radius:999px; font-size:13px; cursor:pointer; color:var(--ink); }
+  .seg button.on { background: var(--ink); color:white; border-color: var(--ink); }
+  .legend { display:flex; align-items:center; gap:8px; font-size:12px; color:var(--muted); margin-top:10px; }
+  .ramp { flex:1; height:10px; border-radius:5px; background: linear-gradient(90deg,#6d2e5b,#c98bb0,#f3efe7,#8fc0a0,#1f6f4a); }
+  .card { background:white; border:1px solid var(--line); border-radius:12px; padding:14px; font-size:13px; line-height:1.45; }
+  .card .hint { color: var(--muted); }
+  .score-row { display:grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap:6px; margin: 10px 0 12px; }
+  .score { text-align:center; border-radius:8px; padding:6px 2px; font-weight:600; font-size:15px; }
+  .score small { display:block; font-weight:400; font-size:10px; opacity:.8; }
+  .bar { display:grid; grid-template-columns: 128px 1fr 54px; align-items:center; gap:8px; margin:4px 0; font-size:12px; }
+  .bar .track { position:relative; height:8px; background:#f1ede4; border-radius:4px; }
+  .bar .fill { position:absolute; top:0; bottom:0; border-radius:4px; }
+  .bar .mid { position:absolute; top:-3px; bottom:-3px; width:2px; background:#9ca3af; left:50%; }
+  .tag { display:inline-block; font-size:11px; padding:2px 8px; border-radius:999px; margin-left:6px; color:white; }
+  .policy { font-size:12.5px; line-height:1.45; padding:8px 0; border-bottom:1px dashed var(--line); }
+  .policy b { color: var(--ink); }
+  .policy .dim { font-size:10.5px; font-weight:700; color:white; padding:1px 6px; border-radius:4px; margin-right:6px; }
+  a { color: var(--pl); }
+  .foot { font-size: 11px; color: var(--muted); margin-top: 18px; line-height:1.5; }
+  @media (max-width: 760px) { #app { flex-direction: column-reverse; } aside { width:100%; height: 48%; } #map { height: 52%; } }
+</style>
+</head>
+<body>
+<div id="app">
+<aside>
+  <h1>SEEN FROM THE STREET</h1>
+  <p class="sub">A neighborhood-scale <b>Environmental · Social · Governance</b> reading of Chicago's
+    <span style="color:var(--ct);font-weight:600">Chinatown</span> and
+    <span style="color:var(--pl);font-weight:600">Pilsen</span>, built from 7,938 Google Street View images
+    and a Mask2Former segmentation model. Every score traces back to named, visible pixels.</p>
+
+  <h2>Dimension</h2>
+  <div class="seg" id="dimBtns">
+    <button data-d="E">Environmental</button><button data-d="S">Social</button>
+    <button data-d="G">Governance</button><button data-d="ESG" class="on">ESG</button>
+  </div>
+  <div class="legend">below avg <div class="ramp"></div> above avg</div>
+
+  <h2>View</h2>
+  <div class="seg" id="viewBtns">
+    <button data-v="bg" class="on">Block groups</button>
+    <button data-v="pts">2,029 street points</button>
+    <button data-v="lisa">Clusters (LISA)</button>
+  </div>
+
+  <h2>Trace a score back to the street</h2>
+  <div class="card" id="detail"><span class="hint">Click a block group to see which visible features drive its score —
+    each bar compares the block group with the study-area median.</span></div>
+
+  <h2>Policy lens</h2>
+  <div id="policies"></div>
+
+  <div class="foot">
+    Undergraduate thesis, Department of Geography &amp; GIS, University of Illinois Urbana-Champaign, 2026.
+    Code &amp; data: <a href="https://github.com/AngelaLi2004/seen-from-the-street">github.com/AngelaLi2004/seen-from-the-street</a>.
+    Scores are z-scores (higher = better); block-group value = mean of its sampling points.
+    Policy markers are approximate locations. Basemap © Esri, © OpenStreetMap contributors.
+  </div>
+</aside>
+<div id="map"></div>
+</div>
+
+<script>
+const BG = __BG_DATA__;
+const PT = __PT_DATA__;
+
+const DIMS = {E:"Environmental", S:"Social", G:"Governance", ESG:"Integrated ESG"};
+const IND = [
+  ["green_view_rate","Green view","E",+1,"vegetation share of view"],
+  ["sky_view_rate","Open sky","E",-1,"exposed sky = less shade"],
+  ["visual_enclosure","Blank walls","E",-1,"wall ÷ building pixels"],
+  ["traffic_interference_index","Vehicle pressure","S",-1,"vehicles ÷ road pixels"],
+  ["pedestrian_presence","Pedestrians","S",+1,"people share of view"],
+  ["walking_space_ratio","Sidewalk","G",+1,"sidewalk share of view"],
+  ["street_infrastructure","Street furniture","G",+1,"poles, lights, signs"],
+];
+const POLICIES = [
+  {y:"2012", t:"Fisk coal plant closes", d:"E", a:"Pilsen", ll:[41.8508,-87.6537], note:"on the canal-side corridor where the study's lowest E score sits"},
+  {y:"2015", t:"Chinatown Community Vision Plan", d:"E S G", a:"Chinatown", ll:[41.8526,-87.6326], note:"names viaducts, ramps and missing green space"},
+  {y:"ongoing", t:"SSA #73 streetscape upkeep", d:"G S", a:"Chinatown", ll:[41.8530,-87.6318], note:"self-taxing district on Wentworth–Cermak–Archer — sits on the High-High cluster"},
+  {y:"2018", t:"Pilsen–Little Village affordable housing pilot", d:"G", a:"Pilsen", ll:[41.8570,-87.6600], note:"set-aside doubled from 10% to 20%"},
+  {y:"2016→2024", t:"El Paseo trail (former BNSF line)", d:"E S", a:"Pilsen", ll:[41.8545,-87.6640], note:"greening the industrial edge — keep it 'just green enough'"},
+  {y:"2022–27", t:"Our Roots Chicago: 75,000 trees", d:"E", a:"Both", ll:null, note:"Armour Square a priority area; verify Lower West Side"},
+  {y:"2025", t:"Parking minimums dropped near transit", d:"S G", a:"Both", ll:null, note:"doesn't touch the curbside parking that lowers S in NW Pilsen"},
+];
+
+let dim = "ESG", view = "bg";
+const map = L.map("map", {zoomControl:true, preferCanvas:true}).setView([41.853, -87.655], 14);
+const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/";
+L.tileLayer(ESRI + "World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+  {attribution:"Tiles © Esri — Esri, HERE, Garmin, © OpenStreetMap contributors", maxZoom:16}).addTo(map);
+L.tileLayer(ESRI + "World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
+  {maxZoom:16, pane:"shadowPane"}).addTo(map);
+
+function lerp(a,b,t){return a+(b-a)*t}
+function hex(c){return [1,3,5].map(i=>parseInt(c.slice(i,i+2),16))}
+const STOPS = ["#6d2e5b","#c98bb0","#f3efe7","#8fc0a0","#1f6f4a"].map(hex);
+function color(v, lim){
+  const t = Math.max(0, Math.min(1, (v/lim + 1)/2)) * (STOPS.length-1);
+  const i = Math.min(Math.floor(t), STOPS.length-2), f = t - i;
+  const c = STOPS[i].map((x,k)=>Math.round(lerp(x, STOPS[i+1][k], f)));
+  return `rgb(${c.join(",")})`;
+}
+const LISA_COL = {HH:"#1f6f4a", LL:"#6d2e5b", HL:"#8fc0a0", LH:"#c98bb0", "Not significant":"#e7e2d8"};
+const LISA_LBL = {HH:"High–High cluster", LL:"Low–Low cluster", HL:"High–Low outlier", LH:"Low–High outlier", "Not significant":"not significant"};
+const NB_COL = {chinatown:"#c2410c", pilsen:"#0f766e"};
+
+const median = {};
+IND.forEach(([k])=>{ const v = BG.features.map(f=>f.properties[k]).sort((a,b)=>a-b); median[k] = (v[15]+v[16])/2; });
+const spread = {};
+IND.forEach(([k])=>{ spread[k] = Math.max(...BG.features.map(f=>Math.abs(Math.log((f.properties[k]+1e-4)/(median[k]+1e-4))))); });
+
+let selected = null;
+const bgLayer = L.geoJSON(BG, {
+  style: f => bgStyle(f),
+  onEachFeature: (f, layer) => {
+    layer.on("click", () => { selected = f; showDetail(f); bgLayer.setStyle(bgStyle); });
+    layer.bindTooltip(() => `<b>${f.properties.neighborhood === "chinatown" ? "Chinatown" : "Pilsen"}</b> · ${f.properties.GEOID}<br>${DIMS[dim]}: ${f.properties[dim].toFixed(2)}`, {sticky:true});
+  }
+}).addTo(map);
+
+function bgStyle(f){
+  const p = f.properties, sel = selected && selected.properties.GEOID === p.GEOID;
+  const fill = view === "lisa" ? LISA_COL[p.cluster] : color(p[dim], 0.8);
+  return {fillColor: view === "pts" ? "transparent" : fill, fillOpacity: view === "pts" ? 0 : 0.85,
+          color: sel ? "#111" : (view === "pts" ? NB_COL[p.neighborhood] : "#ffffff"), weight: sel ? 3 : (view === "pts" ? 1.2 : 1)};
+}
+
+const ci = Object.fromEntries(PT.cols.map((c,i)=>[c,i]));
+const ptLayer = L.layerGroup(PT.rows.map(r => L.circleMarker([r[ci.lat], r[ci.lon]], {radius:3.2, weight:0, fillOpacity:.9})
+  .bindTooltip(() => `${r[ci.street] || "street"} · imagery ${r[ci.pano_date]}<br>E ${r[ci.E]} · S ${r[ci.S]} · G ${r[ci.G]} · <b>ESG ${r[ci.ESG]}</b>`)
+  .on("add", function(){ this.setStyle({fillColor: color(r[ci[dim]], 1.6)}); })
+));
+function restylePoints(){ let i = 0; ptLayer.eachLayer(m => { const r = PT.rows[i++]; m.setStyle({fillColor: color(r[ci[dim]], 1.6)}); }); }
+
+const policyLayer = L.layerGroup(POLICIES.filter(p=>p.ll).map(p => L.circleMarker(p.ll,
+  {radius:7, color:"#111", weight:1.5, fillColor:"#facc15", fillOpacity:1})
+  .bindPopup(`<b>${p.t}</b> (${p.y})<br>${p.note}<br><i>approximate location</i>`))).addTo(map);
+
+function showDetail(f){
+  const p = f.properties, nb = p.neighborhood === "chinatown" ? "Chinatown" : "Pilsen";
+  const sc = ["E","S","G","ESG"].map(d => `<div class="score" style="background:${color(p[d],0.8)};color:${Math.abs(p[d])>0.45?"white":"#1f2430"}">${p[d].toFixed(2)}<small>${d}</small></div>`).join("");
+  const bars = IND.map(([k,label,d,dir,hint]) => {
+    const r = Math.log((p[k]+1e-4)/(median[k]+1e-4)) / (spread[k] || 1);
+    const good = r * dir >= 0, w = Math.min(Math.abs(r), 1) * 50;
+    const left = r >= 0 ? 50 : 50 - w;
+    const val = k === "visual_enclosure" || k === "traffic_interference_index" ? p[k].toFixed(2) : (p[k]*100).toFixed(p[k] < 0.01 ? 2 : 1) + "%";
+    return `<div class="bar" title="${hint}"><span>${label} <span style="color:#9ca3af">${d}</span></span>
+      <div class="track"><div class="mid"></div><div class="fill" style="left:${left}%;width:${w}%;background:${good?"#1f6f4a":"#a5487f"}"></div></div>
+      <span style="text-align:right">${val}</span></div>`;
+  }).join("");
+  const lisa = p.cluster && p.cluster !== "Not significant" ? `<span class="tag" style="background:${LISA_COL[p.cluster]}">${LISA_LBL[p.cluster]}</span>` : "";
+  document.getElementById("detail").innerHTML =
+    `<b style="color:${NB_COL[p.neighborhood]}">${nb}</b> · block group ${p.GEOID} ${lisa}
+     <div class="hint">${p.n_points} sampling points · ESG rank ${p.ESG_rank} of 32</div>
+     <div class="score-row">${sc}</div>
+     <div class="hint" style="margin-bottom:6px">vs. study-area median (center line) — green helps the score, pink hurts it</div>${bars}`;
+}
+
+function render(){
+  document.querySelectorAll("#dimBtns button").forEach(b => b.classList.toggle("on", b.dataset.d === dim));
+  document.querySelectorAll("#viewBtns button").forEach(b => b.classList.toggle("on", b.dataset.v === view));
+  bgLayer.setStyle(bgStyle);
+  if (view === "pts") { ptLayer.addTo(map); restylePoints(); } else map.removeLayer(ptLayer);
+  if (selected) showDetail(selected);
+}
+document.querySelectorAll("#dimBtns button").forEach(b => b.onclick = () => { dim = b.dataset.d; if (view === "lisa") view = "bg"; render(); });
+document.querySelectorAll("#viewBtns button").forEach(b => b.onclick = () => { view = b.dataset.v; render(); });
+
+document.getElementById("policies").innerHTML = POLICIES.map(p =>
+  `<div class="policy"><b>${p.y}</b> — ${p.t} <span style="color:#9ca3af">(${p.a})</span><br>
+   ${p.d.split(" ").map(d=>`<span class="dim" style="background:${{E:"#4d7c0f",S:"#b45309",G:"#1d4ed8"}[d]}">${d}</span>`).join("")}
+   <span style="color:var(--muted)">${p.note}</span></div>`).join("");
+
+map.fitBounds(bgLayer.getBounds(), {padding:[20,20]});
+render();
+</script>
+</body>
+</html>

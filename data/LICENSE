@@ -1,0 +1,10 @@
+The derived data and figures in this repository (data/ and docs/figures/) are licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+
+Attribution: Li, M. (2026). Seen from the Street: a neighborhood-scale ESG assessment of Chicago's
+Chinatown and Pilsen using Street View imagery. University of Illinois Urbana-Champaign.
+
+Third-party terms: Street View panorama IDs and capture dates are Google metadata; street geometry
+is derived from OpenStreetMap (© OpenStreetMap contributors, ODbL); block-group boundaries are from
+the U.S. Census Bureau TIGER/Line files (public domain).
