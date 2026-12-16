@@ -48,8 +48,8 @@ and the most room for planting. It does not appear to be among the initial prior
 
 **2. Green the industrial edge, "just green enough."**
 The El Paseo trail would bring greenery to Pilsen's industrial south. But green amenities can speed
-up displacement, as documented around Chicago's 606 trail (Rigolon & Németh, 2018). The trail should
-aim to be "just green enough" (Wolch et al., 2014) and be tied to the affordable-housing pilot.
+up displacement, as documented around Chicago's 606 trail ([Rigolon & Németh, 2018](https://doi.org/10.1016/j.cities.2018.03.016)). The trail should
+aim to be "just green enough" ([Wolch et al., 2014](https://doi.org/10.1016/j.landurbplan.2014.01.017)) and be tied to the affordable-housing pilot.
 
 **3. Manage the curb, not just new parking.**
 The 2025 repeal of parking minimums near transit limits *new off-street* parking. It does nothing
@@ -72,4 +72,21 @@ The scores measure what a camera sees, not what residents experience. Before any
 investment, it should be checked against residents' own knowledge: surveys or participatory mapping
 with community organizations in Chinatown and Pilsen are the planned next step.
 
-*Sources are cited in full in the thesis (see [paper/](../paper/)).*
+## Policy documents
+
+| Item | Source |
+|---|---|
+| Canopy 2010/2017, Our Roots priority areas | [Chicago Urban Forest Management Plan (2023)](https://www.chicago.gov/content/dam/city/depts/streets/general/Chicago%20UF%20Management%20Plan_FINAL_January%202023.pdf) |
+| Our Roots Chicago, 75,000 trees | [Mayor's press release, Apr 2022](https://www.chicago.gov/city/en/depts/mayor/press_room/press_releases/2022/april/TreeEquityInitiative.html) |
+| Lower West Side canopy and planting space | [Chicago Region Trees Initiative summary (2022)](https://chicagorti.org/app/uploads/2022/09/LowerWestSideSummary.pdf) |
+| Chinatown Community Vision Plan | [CMAP & CBCAC (2015)](https://cmap.illinois.gov/wp-content/uploads/Chinatown-Community-Vision-Plan-Low-Resolution.pdf) |
+| SSA #73 | [Chinatown SSA #73 FAQ](https://chinatownssa73.org/frequently-asked-questions/) |
+| 2022 ward map | [WTTW News, May 2022](https://news.wttw.com/2022/05/16/chicago-city-council-votes-43-7-approve-new-ward-map-after-racially-polarizing-debate) |
+| Fisk plant closure | [Associated Press / Daily Herald, Mar 2012](https://dailyherald.com/article/20120301/business/703019933) |
+| Pilsen–Little Village preservation strategy | [Mayor's press release, Nov 2018](https://www.chicago.gov/city/en/depts/mayor/press_room/press_releases/2018/november/PilsenLittleVillagePreservation.html); [MCC § 2-44-105](https://codelibrary.amlegal.com/codes/chicago/latest/chicago_il/0-0-0-2599189) |
+| Gentrification in Pilsen | [Betancur & Linares (2023), UIC Great Cities Institute](https://greatcities.uic.edu/wp-content/uploads/sites/942/2026/01/Pilsen-May-15-2023-compressed.pdf); [Curran (2018)](https://doi.org/10.1177/0042098017736503) |
+| El Paseo trail | [2016 announcement](https://www.chicago.gov/city/en/depts/mayor/press_room/press_releases/2016/march/Mayor_Emanuel_Announces_Paseo.html); [WTTW, Nov 2024](https://news.wttw.com/2024/11/21/plan-transform-abandoned-railway-pilsen-sparks-gentrification-concerns-some-residents) |
+| Environmental Justice Index | [CDPH methodology (2023)](https://www.chicago.gov/content/dam/city/depts/cdph/environment/CumulativeImpact/2023-nov/CIA_ChicagoEnvironmentalJusticeIndexMethodology_Updated_11.21.2023.pdf) |
+| Parking minimums near transit | [Taft law bulletin (2025)](https://www.taftlaw.com/news-events/law-bulletins/chicago-eliminates-parking-requirements-for-transit-served-locations/) |
+
+All references: [references.md](references.md).

@@ -5,7 +5,7 @@ A Case Study of Chicago Chinatown and Pilsen**
 Meixian (Angela) Li · Undergraduate thesis · Department of Geography & Geographic Information Science,
 University of Illinois Urbana-Champaign, 2026 · Advisor: Dr. Yue Lin
 
-> The final PDF will be added here.
+> The final PDF will be added here. The proposal is in [../proposal/](../proposal/).
 
 ## Abstract
 

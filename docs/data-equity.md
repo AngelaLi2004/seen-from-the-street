@@ -5,10 +5,10 @@
 ## The motivation
 
 Data are not neutral. What gets counted, and whose experience becomes legible to planners, reflects
-institutional priorities (D'Ignazio & Klein, 2020; Taylor, 2017). Historically marginalized
-communities are underrepresented in conventional urban data (Heeks & Shekhar, 2019). In AI-assisted
+institutional priorities ([D'Ignazio & Klein, 2020](https://mitpress.mit.edu/9780262044004/data-feminism/); [Taylor, 2017](https://doi.org/10.1177/2053951717736335)). Historically marginalized
+communities are underrepresented in conventional urban data ([Heeks & Shekhar, 2019](https://doi.org/10.1080/1369118X.2019.1599039)). In AI-assisted
 planning, that gap can become a feedback loop: less data, less attention, fewer resources
-(Jagadish et al., 2022).
+([Jagadish et al., 2022](https://doi.org/10.1145/3533425)).
 
 Census data describe population, income, and housing, but not sidewalks, shade, or street life.
 Remote sensing measures canopy from above, but not what a pedestrian sees. Street View imagery

@@ -10,11 +10,19 @@
 </p>
 
 <p align="center">
+  Meixian (Angela) Li · Undergraduate thesis, Department of Geography &amp; Geographic Information Science,
+  University of Illinois Urbana-Champaign, 2026<br>
+  <b>Faculty advisor: Dr. Yue Lin</b>, Assistant Professor, Department of Geography &amp; Geographic Information Science
+</p>
+
+<p align="center">
   <a href="https://angelali2004.github.io/seen-from-the-street/"><b>🗺 Explore the interactive map</b></a> ·
   <a href="#key-findings">Findings</a> ·
   <a href="docs/gallery.md">Street cards</a> ·
   <a href="docs/policy.md">Policy lens</a> ·
   <a href="docs/framework.md">Method</a> ·
+  <a href="proposal/">Proposal</a> ·
+  <a href="#key-readings-and-policy-sources">Readings</a> ·
   <a href="#reproduce-in-one-minute">Reproduce</a>
 </p>
 
@@ -25,7 +33,7 @@
 > For minority neighborhoods, the everyday street is often the part that official data never sees.
 
 This repository is the open-source companion to my undergraduate thesis in Geography & GIS at the
-University of Illinois Urbana-Champaign. It turns **7,938 Google Street View images** into
+University of Illinois Urbana-Champaign, advised by Dr. Yue Lin. It turns **7,938 Google Street View images** into
 **Environmental, Social, and Governance (ESG) scores** for every census block group in two of
 Chicago's long-standing minority neighborhoods: **Chinatown (Armour Square)** and **Pilsen (Lower West Side)**.
 
@@ -165,7 +173,8 @@ seen-from-the-street/
 ├── data/
 │   ├── segmentation/    pixel_stats.csv: 7,938 images × 19 Cityscapes classes (+ metadata)
 │   └── results/         bg_scores_thesis.geojson: the 32 block-group results in the thesis
-├── docs/                framework, policy lens, data equity, street cards, figures, web map
+├── docs/                framework, policy lens, data equity, street cards, references, figures, web map
+├── proposal/            thesis proposal (PDF) + what changed from proposal to thesis
 └── paper/               thesis abstract & citation
 ```
 
@@ -186,6 +195,48 @@ The tool has blind spots too, and they are part of the result:
 
 More in [docs/data-equity.md](docs/data-equity.md).
 
+## Key readings and policy sources
+
+The work this project builds on. Full list: [docs/references.md](docs/references.md).
+
+**The framework it adapts**
+- Xie, Liu & Wang (2025). [Developing a replicable ESG-based framework for assessing community perception using street view imagery and POI data](https://doi.org/10.3390/ijgi14090338). *ISPRS IJGI* 14(9). The street-view ESG pipeline this thesis brings to a U.S. context.
+- OECD/JRC (2008). [Handbook on Constructing Composite Indicators](https://doi.org/10.1787/9789264043466-en). Winsorizing, standardization, weighting, robustness.
+
+**Street view imagery and computer vision**
+- Biljecki & Ito (2021). [Street view imagery in urban analytics and GIS: A review](https://doi.org/10.1016/j.landurbplan.2021.104217). *Landscape and Urban Planning*.
+- Cheng et al. (2022). [Masked-attention mask transformer for universal image segmentation (Mask2Former)](https://doi.org/10.1109/CVPR52688.2022.00135). *CVPR*.
+- Cordts et al. (2016). [The Cityscapes dataset](https://doi.org/10.1109/CVPR.2016.350). *CVPR*. The 19 classes behind every indicator.
+- Li et al. (2015). [Assessing street-level urban greenery using Google Street View and a modified Green View Index](https://doi.org/10.1016/j.ufug.2015.06.006).
+- Middel et al. (2019). [Urban form and composition of street canyons](https://doi.org/10.1016/j.landurbplan.2018.12.001). Why open sky is read as heat exposure.
+- Liu & Sevtsuk (2024). [Clarity or confusion: A review of computer vision street attributes](https://doi.org/10.1016/j.cities.2024.105022). The case for interpretable, validated indicators.
+- Fan, Feng & Biljecki (2024). [Coverage and bias of street view imagery](https://doi.org/10.48550/arXiv.2409.15386). The tool's own blind spots.
+
+**Data equity**
+- D'Ignazio & Klein (2020). [*Data Feminism*](https://mitpress.mit.edu/9780262044004/data-feminism/). MIT Press.
+- Heeks & Shekhar (2019). [Datafication, development and marginalised urban communities](https://doi.org/10.1080/1369118X.2019.1599039).
+- Jagadish, Stoyanovich & Howe (2022). [The many facets of data equity](https://doi.org/10.1145/3533425).
+
+**Neighborhoods, streets, and justice**
+- Nello-Deakin (2019). [Is there such a thing as a 'fair' distribution of road space?](https://doi.org/10.1080/13574809.2019.1592664) Road space as spatial justice, the basis of the G pillar.
+- Klinenberg (2018). *Palaces for the People*. Social infrastructure, the basis of the S pillar.
+- Curran (2018). ['Mexicans love red' and other gentrification myths](https://doi.org/10.1177/0042098017736503). Pilsen.
+- Jia (2021). [Chicago's Chinatown: Boundary maintenance and the built environment](https://doi.org/10.6082/uchicago.5490).
+- Wolch, Byrne & Newell (2014). [Urban green space, public health, and environmental justice: "just green enough"](https://doi.org/10.1016/j.landurbplan.2014.01.017); Rigolon & Németh (2018), [green gentrification](https://doi.org/10.1016/j.cities.2018.03.016).
+
+**Spatial statistics**
+- Moran (1950), [doi:10.1093/biomet/37.1-2.17](https://doi.org/10.1093/biomet/37.1-2.17); Anselin (1995), [Local indicators of spatial association (LISA)](https://doi.org/10.1111/j.1538-4632.1995.tb00338.x); Boeing (2017), [OSMnx](https://doi.org/10.1016/j.compenvurbsys.2017.05.004).
+
+**Plans and policies** (discussed in [docs/policy.md](docs/policy.md))
+- [Chicago Urban Forest Management Plan (2023)](https://www.chicago.gov/content/dam/city/depts/streets/general/Chicago%20UF%20Management%20Plan_FINAL_January%202023.pdf) and [Our Roots Chicago (2022)](https://www.chicago.gov/city/en/depts/mayor/press_room/press_releases/2022/april/TreeEquityInitiative.html): 75,000 trees, priority areas
+- [Chinatown Community Vision Plan (CMAP & CBCAC, 2015)](https://cmap.illinois.gov/wp-content/uploads/Chinatown-Community-Vision-Plan-Low-Resolution.pdf)
+- [Chinatown Special Service Area #73](https://chinatownssa73.org/frequently-asked-questions/)
+- [Chicago Environmental Justice Index methodology (CDPH, 2023)](https://www.chicago.gov/content/dam/city/depts/cdph/environment/CumulativeImpact/2023-nov/CIA_ChicagoEnvironmentalJusticeIndexMethodology_Updated_11.21.2023.pdf)
+- [Pilsen–Little Village preservation strategy (2018)](https://www.chicago.gov/city/en/depts/mayor/press_room/press_releases/2018/november/PilsenLittleVillagePreservation.html) and the [affordable housing pilot area ordinance, MCC § 2-44-105](https://codelibrary.amlegal.com/codes/chicago/latest/chicago_il/0-0-0-2599189)
+- El Paseo trail: [2016 announcement](https://www.chicago.gov/city/en/depts/mayor/press_room/press_releases/2016/march/Mayor_Emanuel_Announces_Paseo.html), [2024 return to design](https://news.wttw.com/2024/11/21/plan-transform-abandoned-railway-pilsen-sparks-gentrification-concerns-some-residents)
+- [Parking minimums eliminated near transit (2025)](https://www.taftlaw.com/news-events/law-bulletins/chicago-eliminates-parking-requirements-for-transit-served-locations/)
+- [Deal to shut Chicago's two coal-fired plants, incl. Fisk (2012)](https://dailyherald.com/article/20120301/business/703019933) · [Lower West Side urban forestry summary (CRTI, 2022)](https://chicagorti.org/app/uploads/2022/09/LowerWestSideSummary.pdf) · [2022 ward map](https://news.wttw.com/2022/05/16/chicago-city-council-votes-43-7-approve-new-ward-map-after-racially-polarizing-debate)
+
 ## Citation
 
 ```bibtex
@@ -199,7 +250,12 @@ More in [docs/data-equity.md](docs/data-equity.md).
 }
 ```
 
-Advisor: Dr. Yue Lin. The method adapts the street-view ESG framework of Xie, Liu & Wang (2025,
+## Acknowledgments
+
+I am deeply grateful to my faculty advisor, **Dr. Yue Lin** (Department of Geography & Geographic Information
+Science, University of Illinois Urbana-Champaign), for guidance throughout this project, from the proposal to the final thesis.
+
+The method adapts the street-view ESG framework of Xie, Liu & Wang (2025,
 *ISPRS IJGI* 14(9):338) to a U.S. context, replaces PSPNet with Mask2Former, and reframes the
 design around data equity.
 
