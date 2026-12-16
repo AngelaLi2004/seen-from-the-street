@@ -14,8 +14,7 @@
   <a href="#key-findings">Findings</a> ·
   <a href="docs/policy.md">Policy lens</a> ·
   <a href="docs/framework.md">Method</a> ·
-  <a href="#reproduce-in-one-minute">Reproduce</a> ·
-  <a href="#中文简介">中文简介</a>
+  <a href="#reproduce-in-one-minute">Reproduce</a>
 </p>
 
 ---
@@ -198,23 +197,3 @@ Code: [MIT](LICENSE). Derived data and figures: [CC BY 4.0](data/LICENSE).
 Street View images are **not** redistributed here, per the Google Maps Platform Terms. The pipeline
 re-downloads them with your own API key. Pano IDs, capture dates, and pixel counts are included.
 
----
-
-## 中文简介
-
-**《街道视角》**：用街景图像和计算机视觉，在街区（block group）尺度上给芝加哥的两个少数族裔社区
-（唐人街 Chinatown 与皮尔森 Pilsen）做 ESG（环境、社会、治理）评估。
-
-- **数据公平（data equity）**：人口普查数据只能告诉我们社区里住着谁，看不到人行道多宽、
-  街道有没有树荫、街上有没有人。本项目用 7,938 张谷歌街景图和 Mask2Former 语义分割，
-  把这些"看得见却没被统计"的街道条件变成可以检验的数据。
-- **可解释**：每个分数都能追溯到具体的像素类别，比如树、天空、墙、车、行人、人行道、路灯和标志，
-  而不是一个黑箱打分。
-- **主要发现**：E、S、G 三个维度的空间分布各不相同。最"绿"的街区社会分数最低，因为路边停满了车。
-  综合 ESG 存在显著的空间集聚（Moran's I = 0.306，p = 0.008），高值集聚在唐人街北部商业核心，
-  低值集聚在 Pilsen 西北部。唐人街在社会维度上明显领先（d = 1.57），Pilsen 在环境维度上领先。
-- **政策探索**：结果对应到 Our Roots Chicago 植树计划、唐人街 SSA #73、El Paseo 步道、
-  2018 年 Pilsen 可负担住房试点、2025 年取消停车位下限等政策，并指出街区尺度的证据能补充
-  以人口普查区（tract）为单位的环境正义指数。
-- **一分钟复现**：仓库里已经附带了分割后的像素统计，不需要 API key 或 GPU，
-  就能重算所有分数、统计量、图和交互地图。
