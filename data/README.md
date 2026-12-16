@@ -9,7 +9,7 @@
 
 GEOIDs are 2020 census block groups (12 digits) and join directly to ACS 2019–2023 5-year estimates.
 
-**Not included:** Street View images and per-pixel label masks. The Google Maps Platform Terms don't
+**Not included:** the full Street View image set and per-pixel label masks (11 illustrative points are shown in [docs/gallery.md](../docs/gallery.md)). The Google Maps Platform Terms don't
 allow redistributing the imagery. `pano_id`s are included so the exact panoramas can be re-requested.
 
 License: [CC BY 4.0](LICENSE). Street View metadata © Google. Road network © OpenStreetMap contributors (ODbL).

@@ -32,6 +32,7 @@
   .bar .fill { position:absolute; top:0; bottom:0; border-radius:4px; }
   .bar .mid { position:absolute; top:-3px; bottom:-3px; width:2px; background:#9ca3af; left:50%; }
   .tag { display:inline-block; font-size:11px; padding:2px 8px; border-radius:999px; margin-left:6px; color:white; }
+  .cam { width:26px; height:26px; border-radius:50%; background:white; border:2px solid #1f2430; display:flex; align-items:center; justify-content:center; font-size:13px; box-shadow:0 1px 4px rgba(0,0,0,.3); }
   .policy { font-size:12.5px; line-height:1.45; padding:8px 0; border-bottom:1px dashed var(--line); }
   .policy b { color: var(--ink); }
   .policy .dim { font-size:10.5px; font-weight:700; color:white; padding:1px 6px; border-radius:4px; margin-right:6px; }
@@ -63,6 +64,9 @@
     <button data-v="lisa">Clusters (LISA)</button>
   </div>
 
+  <p class="sub" style="margin-top:10px">📷 Click a camera to see the Street View images and segmentation behind a score
+    (<a href="https://github.com/AngelaLi2004/seen-from-the-street/blob/main/docs/gallery.md">all 11 street cards</a>).</p>
+
   <h2>Trace a score back to the street</h2>
   <div class="card" id="detail"><span class="hint">Click a block group to see which visible features drive its score —
     each bar compares the block group with the study-area median.</span></div>
@@ -74,7 +78,7 @@
     Undergraduate thesis, Department of Geography &amp; GIS, University of Illinois Urbana-Champaign, 2026.
     Code &amp; data: <a href="https://github.com/AngelaLi2004/seen-from-the-street">github.com/AngelaLi2004/seen-from-the-street</a>.
     Scores are z-scores (higher = better); block-group value = mean of its sampling points.
-    Policy markers are approximate locations. Basemap © Esri, © OpenStreetMap contributors.
+    Policy markers are approximate locations. Street View imagery © Google. Basemap © Esri, © OpenStreetMap contributors.
   </div>
 </aside>
 <div id="map"></div>
@@ -83,6 +87,7 @@
 <script>
 const BG = __BG_DATA__;
 const PT = __PT_DATA__;
+const SHOW = __SHOW_DATA__;
 
 const DIMS = {E:"Environmental", S:"Social", G:"Governance", ESG:"Integrated ESG"};
 const IND = [
@@ -156,6 +161,15 @@ function restylePoints(){ let i = 0; ptLayer.eachLayer(m => { const r = PT.rows[
 const policyLayer = L.layerGroup(POLICIES.filter(p=>p.ll).map(p => L.circleMarker(p.ll,
   {radius:7, color:"#111", weight:1.5, fillColor:"#facc15", fillOpacity:1})
   .bindPopup(`<b>${p.t}</b> (${p.y})<br>${p.note}<br><i>approximate location</i>`))).addTo(map);
+
+const camIcon = L.divIcon({className:"", html:'<div class="cam">📷</div>', iconSize:[26,26], iconAnchor:[13,13]});
+const showLayer = L.layerGroup(SHOW.map(s => L.marker([s.lat, s.lon], {icon: camIcon, zIndexOffset: 1000})
+  .bindPopup(`<div style="width:300px"><b>${s.title}</b><br>
+    <img src="showcase/thumbs/${s.id}.jpg" style="width:100%;margin:6px 0;border-radius:4px" alt="Street View and segmentation">
+    <div style="font-size:12px;line-height:1.4">${s.note}</div>
+    <div style="font-size:12px;margin-top:4px">E ${s.E} · S ${s.S} · G ${s.G} · <b>ESG ${s.ESG}</b> · imagery ${s.pano_date}</div>
+    <a href="showcase/${s.id}.jpg" target="_blank">full street card →</a>
+    <div style="font-size:10px;color:#6b7280">Imagery © Google</div></div>`, {maxWidth: 320}))).addTo(map);
 
 function showDetail(f){
   const p = f.properties, nb = p.neighborhood === "chinatown" ? "Chinatown" : "Pilsen";

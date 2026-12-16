@@ -10,3 +10,5 @@ m2f_out/
 *.jpg
 *.pth
 .env
+!docs/showcase/*.jpg
+!docs/showcase/thumbs/*.jpg

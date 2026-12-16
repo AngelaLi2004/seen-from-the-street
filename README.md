@@ -12,6 +12,7 @@
 <p align="center">
   <a href="https://angelali2004.github.io/seen-from-the-street/"><b>🗺 Explore the interactive map</b></a> ·
   <a href="#key-findings">Findings</a> ·
+  <a href="docs/gallery.md">Street cards</a> ·
   <a href="docs/policy.md">Policy lens</a> ·
   <a href="docs/framework.md">Method</a> ·
   <a href="#reproduce-in-one-minute">Reproduce</a>
@@ -100,6 +101,17 @@ Pilsen splits **east vs. west**: the western block groups average −0.17 on ESG
 weights barely moves the rankings (Spearman ρ = 0.95–0.96 for E and ESG). The top five and
 bottom five block groups stay the same.
 
+## Street-level evidence
+
+Every score can be checked against the imagery behind it. Three of the eleven [street cards](docs/gallery.md):
+
+<p align="center"><img src="docs/showcase/pt_01571.jpg" alt="West Cullerton Street, Pilsen: tree-lined but car-filled" width="100%"></p>
+<p align="center"><img src="docs/showcase/pt_00581.jpg" alt="West 22nd Place, Chinatown: parked cars on both curbs" width="100%"></p>
+<p align="center"><img src="docs/showcase/pt_01890.jpg" alt="West 31st Street, industrial Pilsen: empty streets score well on S" width="100%"></p>
+
+**[→ All 11 street cards](docs/gallery.md)**, including the Chinatown core, the Low–Low cluster and its
+High–Low neighbor, the expressway edge, and one point where the model gets it wrong.
+
 ## From pixels to policy
 
 Every score can be traced back to an intervention. Full discussion: [docs/policy.md](docs/policy.md).
@@ -153,7 +165,7 @@ seen-from-the-street/
 ├── data/
 │   ├── segmentation/    pixel_stats.csv: 7,938 images × 19 Cityscapes classes (+ metadata)
 │   └── results/         bg_scores_thesis.geojson: the 32 block-group results in the thesis
-├── docs/                framework, policy lens, data equity & limitations, figures, web map
+├── docs/                framework, policy lens, data equity, street cards, figures, web map
 └── paper/               thesis abstract & citation
 ```
 
@@ -194,6 +206,7 @@ design around data equity.
 ## License
 
 Code: [MIT](LICENSE). Derived data and figures: [CC BY 4.0](data/LICENSE).
-Street View images are **not** redistributed here, per the Google Maps Platform Terms. The pipeline
-re-downloads them with your own API key. Pano IDs, capture dates, and pixel counts are included.
+The full set of Street View images is **not** redistributed here, per the Google Maps Platform Terms.
+Only the 11 illustrative [street cards](docs/gallery.md) are shown, with attribution (Imagery © Google).
+The pipeline re-downloads all images with your own API key. Pano IDs, capture dates, and pixel counts are included.
 

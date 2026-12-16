@@ -36,7 +36,11 @@ def main() -> None:
         {"lon": 6, "lat": 6, "E": 2, "S": 2, "G": 2, "ESG": 2})
     ptsj = {"cols": list(pts.columns), "rows": pts.values.tolist()}
 
+    show_p = ROOT / "docs" / "showcase" / "showcase.json"
+    show = json.loads(show_p.read_text()) if show_p.exists() else []
+
     html = TEMPLATE.read_text(encoding="utf-8")
+    html = html.replace("__SHOW_DATA__", json.dumps(show, separators=(",", ":")))
     html = html.replace("__BG_DATA__", json.dumps(bgj, separators=(",", ":")))
     html = html.replace("__PT_DATA__", json.dumps(ptsj, separators=(",", ":")))
     DEST.write_text(html, encoding="utf-8")
